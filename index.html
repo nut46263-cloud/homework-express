@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BE#1-2 Demo</title>
+  <style>
+    body{font-family:Segoe UI,Arial,Helvetica,sans-serif;max-width:900px;margin:2rem auto;padding:1rem}
+    .header{background:#4285f4;color:#fff;padding:1rem;border-radius:6px}
+    button{margin:0.3rem;padding:0.5rem 0.8rem}
+    pre{background:#f7f7f7;padding:1rem;border-radius:6px;white-space:pre-wrap}
+    .row{display:flex;gap:1rem;align-items:flex-start}
+    .col{flex:1}
+  </style>
+</head>
+<body>
+  <h1 class="header">BE#1-2 Demo</h1>
+  <p>ตัวอย่างหน้าเว็บขนาดเล็กเพื่อเรียก API จาก <code>http://localhost:3000</code></p>
+
+  <div class="row">
+    <div class="col">
+      <button id="btnAbout">GET /about</button>
+      <button id="btnUsers2">GET /users2</button>
+      <button id="btnRead">GET /read-users</button>
+      <button id="btnRobot">Show robot.txt</button>
+      <div style="margin-top:1rem">
+        <label for="output"><strong>Output:</strong></label>
+        <pre id="output">คลิกปุ่มเพื่อเรียก API และแสดงผลที่นี่</pre>
+      </div>
+    </div>
+    <div class="col">
+      <h3>คำอธิบาย</h3>
+      <ul>
+        <li>/about — แสดงข้อความเรียบง่าย</li>
+        <li>/users2 — ส่ง JSON array ของผู้ใช้ 2 คน</li>
+        <li>/read-users — อ่านจากไฟล์ users.json และส่งกลับเป็น JSON</li>
+        <li>/robot.txt — ไฟล์ที่สร้างจากสคริปต์ `robot.js`</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    const out = document.getElementById('output');
+    async function call(path){
+      out.textContent = 'Loading ' + path + ' ...';
+      try{
+        const r = await fetch(path);
+        const ct = r.headers.get('content-type') || '';
+        if(ct.includes('application/json')){
+          const j = await r.json();
+          out.textContent = JSON.stringify(j, null, 2);
+        } else {
+          out.textContent = await r.text();
+        }
+      } catch(e){
+        out.textContent = 'Error: ' + e.message;
+      }
+    }
+
+    document.getElementById('btnAbout').onclick = ()=> call('/about');
+    document.getElementById('btnUsers2').onclick = ()=> call('/users2');
+    document.getElementById('btnRead').onclick = ()=> call('/read-users');
+    document.getElementById('btnRobot').onclick = ()=> call('/robot.txt');
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "homework1_2_project",
+  "version": "1.0.0",
+  "main": "homework1_2.js",
+  "scripts": {
+    "start": "node homework1_2.js",
+    "build-robot": "node robot.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
